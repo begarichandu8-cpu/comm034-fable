@@ -8,6 +8,7 @@ local.settings.json
 *.tfstate*
 *.tfvars*
 *.tfplan
+tfplan
 *.zip
 *.duckdb*
 build/

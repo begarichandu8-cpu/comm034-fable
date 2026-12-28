@@ -35,9 +35,22 @@ resource "azurerm_role_assignment" "access" {
   principal_type                   = "ServicePrincipal"
   skip_service_principal_aad_check = true
 }
+resource "terraform_data" "host_identity" {
+  triggers_replace = [module.host.principal, local.clock, local.build,
+  filesha256("identity.py")]
+  depends_on = [module.host, azurerm_role_assignment.access]
+  provisioner "local-exec" {
+    command = "python identity.py"
+    environment = {
+      SUBSCRIPTION = var.subscription_id
+      APP_NAME     = local.project.name
+      STUDY_GROUP  = var.group
+    }
+  }
+}
 resource "terraform_data" "code" {
   triggers_replace = [local.build, module.host.principal]
-  depends_on       = [azurerm_role_assignment.access, module.shelf]
+  depends_on       = [terraform_data.host_identity, module.shelf]
   provisioner "local-exec" {
     command = "python deliver.py"
     environment = {

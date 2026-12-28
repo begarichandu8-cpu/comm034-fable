@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<section id="start">
+  <div class="scene">
+    <div class="intro">
+      <h1>Read the room<br>between words.</h1>
+      <p>Compare the rhythm of story drafts before you read them aloud.</p>
+      <button class="yellow" id="samples">Try three story openings</button>
+    </div>
+    <img src="/static/wood.svg" alt="A fox carrying a lantern meets a moth in the moonlight.">
+  </div>
+  <form id="choose">
+    <div class="row"><h2>Your stories</h2><button id="clear" type="button" class="quiet" hidden>Clear all</button></div>
+    <label id="drop" for="files">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 16V3M6 9l6-6 6 6M3 15v6h18v-6"/></svg>
+      <span>Drop stories here or <u>choose files</u></span>
+      <small>Up to 8 UTF-8 .txt files, 192 KiB each</small>
+      <input id="files" type="file" multiple accept=".txt">
+    </label>
+    <ul id="tray"></ul>
+    <details id="peek" hidden><summary>Read the selected stories</summary><div></div></details>
+    <div class="actions">
+      <fieldset><legend>Compare</legend>
+        <label><input type="checkbox" name="show" value="rhythm" checked> Sentence rhythm</label>
+        <label><input type="checkbox" name="show" value="terms" checked> Word frequency</label>
+        <label><input type="checkbox" name="show" value="openings" checked> Opening words</label>
+      </fieldset>
+      <button id="read">Compare stories</button>
+    </div>
+  </form>
+</section>
+<p id="notice" role="status" aria-live="polite"></p>
+<section id="results" hidden>
+  <div class="row"><button class="quiet" id="reset">← Change stories</button><button id="save" class="quiet">Download results</button></div>
+  <h1 tabindex="-1">Story comparison</h1>
+  <p class="lead" id="insight"></p>
+  <div id="rows"></div>
+  <div class="row"><p>Publish the latest statistics to include new stories.</p><a class="button" href="/library">Open library</a></div>
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fable — {% block title %}Story comparison{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="/static/mark.svg">
+  <link rel="stylesheet" href="/static/fable.css">
+  <script defer src="/static/fable.js"></script>
+</head>
+<body>
+<header><nav aria-label="Main">
+  <a class="logo" href="/"><img alt="" width="39" src="/static/mark.svg">Fable</a>
+  <a href="/" {% if request.path == '/' %}aria-current="page"{% endif %}>Compare</a>
+  <a href="/library" {% if request.path == '/library' %}aria-current="page"{% endif %}>Library</a>
+</nav></header>
+<main>{% block content %}{% endblock %}</main>
+<footer>Use fictional text only. Shared statistics and word counts can persist.
+  <a href="/library.json">Library data</a>
+</footer>
+</body></html>

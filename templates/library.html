@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Story library{% endblock %}
+{% block content %}
+<section class="library">
+ <div class="row"><h1>Story library</h1><button id="publish">Publish update</button></div>
+ <p class="lead">Each distinct text counts once. New stories appear after the next update.</p>
+ <p id="notice" role="status"></p>
+ <div class="totals">
+ {% for label,n in [("Unique stories","stories"),("Words","words"),("Sentences","sentences"),("Words per sentence","mean"),("Longest sentence","longest")] %}
+   <div><span>{{ label }}</span><strong>{{ data.totals[n] if data.totals[n] != none else "–" }}</strong></div>
+ {% endfor %}
+ </div>
+ {% if data.totals.stories %}
+ <div class="charts">
+   {% for heading,rows,key,num,note in [
+    ("Sentence lengths",data.bands,"band","frequency","Number of sentences in each word range."),
+    ("Common openings",data.openings,"token","uses","Occurrences in each story’s top 30 openings.")] %}
+    <div><h2>{{ heading }}</h2><p>{{ note }}</p>
+    {% for row in rows %}
+      <div class="bar"><span>{{ row[key] }}</span><meter min="0" max="{{ rows | map(attribute=num) | max }}" value="{{ row[num] }}" aria-label="{{ row[key] }}"></meter><b>{{ row[num] }}</b></div>
+    {% endfor %}</div>
+   {% endfor %}
+ </div>
+ {% else %}<p>Compare a story, then publish an update to see its statistics. <a href="/">Choose stories</a></p>{% endif %}
+ <h2>Publication history</h2>
+ <table><thead><tr><th>Time in UTC</th><th>Trigger</th><th>Added</th><th>Total</th></tr></thead>
+ <tbody>{% for r in data.runs %}<tr><td>{{ r.published[:19].replace("T"," ") }}</td><td>{{ r.origin }}</td><td>{{ r.added }}</td><td>{{ r.total }}</td></tr>
+ {% else %}<tr><td colspan="4">No publications yet.</td></tr>{% endfor %}</tbody></table>
+</section>
+{% endblock %}
